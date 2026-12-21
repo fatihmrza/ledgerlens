@@ -17,7 +17,7 @@ import java.util.List;
 
 public class TransactionRepository {
 
-    public void insertTransaction(Transaction transaction) throws SQLException {
+    public void insert(Transaction transaction) throws SQLException {
         String sql = """
                 INSERT INTO 
                 (id, categoryId, accountId, date, amount, description)

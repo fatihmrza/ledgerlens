@@ -16,7 +16,7 @@ import java.util.List;
 
 public class CategoryRepository {
 
-    public void insertCategory(Category category) throws SQLException {
+    public void insert(Category category) throws SQLException {
         String sql = """
                 INSERT INTO categories 
                 (id, name, parentCategoryId)

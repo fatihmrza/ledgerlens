@@ -1,6 +1,7 @@
 package ledger.lens.objectsClasses;
 
 import ledger.lens.objectsInterfaces.Category;
+import org.json.JSONObject;
 
 public class Categories implements Category {
     private String name = "";
@@ -23,5 +24,15 @@ public class Categories implements Category {
 
     public int getParentCategoryId() {
         return parentCategoryId;
+    }
+
+    public JSONObject toJSON(){
+        JSONObject jsonObject = new JSONObject();
+
+        jsonObject.put("id", this.getID());
+        jsonObject.put("name", this.getName());
+        jsonObject.put("parent_category_id", this.getParentCategoryId());
+
+        return jsonObject;
     }
 }

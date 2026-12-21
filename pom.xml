@@ -18,6 +18,17 @@
             <artifactId>flyway-core</artifactId>
             <version>13.14.0</version>
         </dependency>
+        <dependency>
+            <groupId>io.javalin</groupId>
+            <artifactId>javalin-bundle</artifactId>
+            <version>7.3.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20261213</version>
+        </dependency>
 
         <dependency>
             <groupId>org.flywaydb</groupId>

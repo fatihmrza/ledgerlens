@@ -1,5 +1,7 @@
 package ledger.lens.objectsInterfaces;
 
+import org.json.JSONObject;
+
 public interface Account {
 
     String getID();
@@ -8,4 +10,5 @@ public interface Account {
 
     String getCurrency();
 
+    JSONObject toJSON();
 }

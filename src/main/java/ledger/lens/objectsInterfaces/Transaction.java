@@ -1,5 +1,8 @@
 package ledger.lens.objectsInterfaces;
 
+import org.json.JSONObject;
+
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.Date;
 
@@ -16,4 +19,7 @@ public interface Transaction {
     double getAmount();
 
     String getDescription();
+
+    JSONObject toJSON() throws SQLException;
+
 }

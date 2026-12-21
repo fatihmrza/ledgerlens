@@ -15,7 +15,7 @@ import java.util.List;
 
 public class AccountRepository {
 
-    public void insertAccount(Account account) throws SQLException {
+    public void insert(Account account) throws SQLException {
         String sql = """
                 INSERT INTO accounts
                     (id, name, currency)

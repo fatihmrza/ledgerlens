@@ -1,6 +1,7 @@
 package ledger.lens.objectsClasses;
 
 import ledger.lens.objectsInterfaces.Account;
+import org.json.JSONObject;
 
 public class Accounts implements Account {
     private String id = "";
@@ -24,4 +25,14 @@ public class Accounts implements Account {
     public String getName() {
         return name;
     }
+
+    public JSONObject toJSON(){
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("id", this.getID());
+        jsonObject.put("name", this.getName());
+        jsonObject.put("currency", this.getCurrency());
+
+        return jsonObject;
+    }
 }
+

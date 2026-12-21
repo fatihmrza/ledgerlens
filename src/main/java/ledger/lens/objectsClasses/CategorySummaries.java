@@ -1,12 +1,13 @@
 package ledger.lens.objectsClasses;
 
 import ledger.lens.objectsInterfaces.CategorySummary;
+import org.json.JSONObject;
 
 public class CategorySummaries implements CategorySummary {
     private int id = 0;
     private String name = "";
     private String description = "";
-    private int totalIncomeExpense = 0;
+    private int totalExpense = 0;
     private int transactionCount = 0;
 
     public CategorySummaries(int id, String name, String description){
@@ -32,8 +33,8 @@ public class CategorySummaries implements CategorySummary {
     }
 
     @Override
-    public int getTotalIncomeExpense() {
-        return totalIncomeExpense;
+    public int getTotalExpense() {
+        return totalExpense;
     }
 
     @Override
@@ -44,7 +45,20 @@ public class CategorySummaries implements CategorySummary {
     @Override
     public int getAverageTransactionCost() {
 
-        return getTotalIncomeExpense() / getTransactionCount();
+        return getTotalExpense() / getTransactionCount();
+    }
+
+    public JSONObject toJSON(){
+        JSONObject jsonObject = new JSONObject();
+
+        jsonObject.put("category_id", this.getID());
+        jsonObject.put("description", this.getDescription());
+        jsonObject.put("category_name", this.getName());
+        jsonObject.put("total_expense", this.getTotalExpense());
+        jsonObject.put("number_of_transactions", this.getTransactionCount());
+        jsonObject.put("average_transaction_cost", this.getAverageTransactionCost());
+
+        return jsonObject;
     }
 }
 

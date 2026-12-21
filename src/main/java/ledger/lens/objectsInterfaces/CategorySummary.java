@@ -1,5 +1,7 @@
 package ledger.lens.objectsInterfaces;
 
+import org.json.JSONObject;
+
 public interface CategorySummary {
 
     int getID();
@@ -8,10 +10,13 @@ public interface CategorySummary {
 
     String getDescription();
 
-    int getTotalIncomeExpense();
+    int getTotalExpense();
 
     int getTransactionCount();
 
     int getAverageTransactionCost();
+
+    JSONObject toJSON();
+
 
 }

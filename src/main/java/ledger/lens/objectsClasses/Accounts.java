@@ -28,7 +28,6 @@ public class Accounts implements Account {
 
     public JSONObject toJSON(){
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("id", this.getID());
         jsonObject.put("name", this.getName());
         jsonObject.put("currency", this.getCurrency());
 

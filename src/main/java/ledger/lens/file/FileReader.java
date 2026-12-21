@@ -50,7 +50,8 @@ public class FileReader {
 
     public static List<Category> loadCategories(String pFile) throws IOException{
         List<Category> categories = new ArrayList<>();
-        String content = readContent(pFile); CSVFormat format = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true).get();
+        String content = readContent(pFile);
+        CSVFormat format = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true).get();
         try(CSVParser parser = CSVParser.parse(content, format)){
             for (CSVRecord record : parser){
                 String name = record.get("name");

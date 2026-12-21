@@ -2,6 +2,8 @@ package ledger.lens.objectsInterfaces;
 
 import org.json.JSONObject;
 
+import java.sql.SQLException;
+
 public interface Category {
      String getName();
 
@@ -9,7 +11,7 @@ public interface Category {
 
      int getParentCategoryId();
 
-     JSONObject toJSON();
+     JSONObject toJSON() throws SQLException;
 
 
 }

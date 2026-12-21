@@ -21,6 +21,7 @@ public class CategoryRepository {
                 INSERT INTO categories 
                 (id, name, parentCategoryId)
                 Values (?,?,?)
+                    ON CONFLICT (id) DO NOTHING
                 
                 """;
 
@@ -45,7 +46,7 @@ public class CategoryRepository {
                 String resultId = result.getString("id");
                 String resultName = result.getString("name");
                 int resultParent = result.getInt("parentCategoryId");
-                Category newCategory = new Categories(resultId, resultName, resultParent);
+                Category newCategory = new Categories(resultName, resultId, resultParent);
                 categories.add(newCategory);
             }
         }
@@ -57,17 +58,21 @@ public class CategoryRepository {
         String sql = "SELECT * FROM categories WHERE parentCategoryId = ?";
         try(Connection connection = DatabaseConnection.getConnection();
         PreparedStatement statement = connection.prepareStatement(sql)){
-            try{statement.setInt(1, Integer.parseInt(id));
-                } catch (NumberFormatException e) {
-                throw new RuntimeException("id should be an integer");
-            }
+            statement.setString(1,id);
             ResultSet result = statement.executeQuery();
             while (result.next()){
                 String resultId = result.getString("id");
                 String resultName = result.getString("name");
-                int resultParent = result.getInt("parentCategoryId");
+                String resultParent = result.getString("parentCategoryId");
 
-                Category newCategory = new Categories(resultId, resultName, resultParent);
+                int resultParentInt = 0;
+                try{
+                     resultParentInt = Integer.parseInt(resultParent);
+                } catch (NumberFormatException e) {
+                    throw new RuntimeException(e);
+                }
+
+                Category newCategory = new Categories(resultName, resultId, resultParentInt);
                 categories.add(newCategory);
             }
 
@@ -86,7 +91,7 @@ public class CategoryRepository {
                 String name = result.getString("name");
                 int parentCategoryId = result.getInt("parentCategoryId");
 
-                Category newCategory = new Categories(id, name, parentCategoryId);
+                Category newCategory = new Categories(name, id, parentCategoryId);
                 categories.add(newCategory);
 
             }

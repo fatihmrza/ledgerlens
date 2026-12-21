@@ -20,6 +20,8 @@ public class AccountRepository {
                 INSERT INTO accounts
                     (id, name, currency)
                 Values(?,?,?)    
+                    ON CONFLICT (id) DO NOTHING
+                
                 """;
         try(Connection connection = DatabaseConnection.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)){

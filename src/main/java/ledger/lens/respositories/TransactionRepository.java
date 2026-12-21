@@ -19,9 +19,11 @@ public class TransactionRepository {
 
     public void insert(Transaction transaction) throws SQLException {
         String sql = """
-                INSERT INTO 
+                INSERT INTO transactions
                 (id, categoryId, accountId, date, amount, description)
                 Values (?,?,?,?,?,?)
+                    ON CONFLICT (id) DO NOTHING
+                
                 """;
 
         try(Connection connection = DatabaseConnection.getConnection();
@@ -38,10 +40,13 @@ public class TransactionRepository {
     }
 
     public void insertAll(List<Transaction> transactions) throws SQLException{
+        int count = 0;
         String sql = """
-    INSERT INTO 
+    INSERT INTO transactions
     (id, categoryId, accountId, date, amount, description)
-    Values (?, ?, ?, ?, ?, ?) 
+    VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT (id) DO NOTHING
+    
     """;
 
         try(Connection connection = DatabaseConnection.getConnection();
@@ -55,9 +60,12 @@ public class TransactionRepository {
                 statement.setString(6, transaction.getDescription());
 
                 statement.addBatch();
+                count+=1;
             }
             statement.executeBatch();
+
         }
+        System.out.println("Readed: " + transactions.size() + " elements, Inserted into DB: " + count + " elements.");
 
     }
 

@@ -14,10 +14,10 @@ public class Transactions implements Transaction {
     private String id = "";
     private String categoryId = "";
     private String accountId = "";
-    private LocalDateTime date;
+    private final LocalDateTime date;
     private double amount = 0;
     private String description = "";
-    private Management management;
+    private static  Management management;
 
     public Transactions(String id, String categoryId, String accountId, LocalDateTime date, double amount, String description) {
         this.id = id;
@@ -28,8 +28,8 @@ public class Transactions implements Transaction {
         this.description = description;
     }
 
-    public void setManagement(Management management) {
-        this.management = management;
+    public static void setManagement(Management managementInput) {
+        management = managementInput;
     }
 
     @Override
@@ -58,13 +58,13 @@ public class Transactions implements Transaction {
     }
 
     public String getCategoryName() throws SQLException {
-        Category category = management.findCategoryById(id).getFirst();
-        return category.getName();
+        return management.findCategoryById(getCategoryId()).getFirst().getName();
+
     }
 
     public String getAccountName() throws SQLException {
-        Account account = management.findAccountById(this.getID()).getFirst();
-        return account.getName();
+        return management.findAccountById(getAccountId()).getFirst().getName();
+
     }
 
     @Override

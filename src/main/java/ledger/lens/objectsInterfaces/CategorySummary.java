@@ -2,21 +2,29 @@ package ledger.lens.objectsInterfaces;
 
 import org.json.JSONObject;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
 public interface CategorySummary {
 
-    int getID();
+    String getID();
 
     String getName();
 
-    String getDescription();
+    BigDecimal getTotalExpense();
 
-    int getTotalExpense();
+    String getAccountId();
 
-    int getTransactionCount();
+    String getAccountName();
 
-    int getAverageTransactionCost();
+    String getCurrency();
+
+    long getTransactionCount();
+
+    BigDecimal getAverageTransactionCost();
 
     JSONObject toJSON();
+
 
 
 }

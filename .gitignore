@@ -3,6 +3,10 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
+accounts.csv
+transactions.csv
+categories.csv
+
 
 ### IntelliJ IDEA ###
 .idea/modules.xml

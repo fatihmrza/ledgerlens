@@ -5,18 +5,19 @@ import ledger.lens.file.FileReader;
 import ledger.lens.objectsClasses.Transactions;
 import ledger.lens.objectsInterfaces.Account;
 import ledger.lens.objectsInterfaces.Category;
+import ledger.lens.objectsInterfaces.CategorySummary;
 import ledger.lens.objectsInterfaces.Transaction;
 import ledger.lens.respositories.AccountRepository;
 import ledger.lens.respositories.CategoryRepository;
 import ledger.lens.respositories.TransactionRepository;
 import org.flywaydb.core.internal.exception.sqlExceptions.FlywaySqlErrorCode;
 
-import java.io.File;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -157,6 +158,10 @@ public class Management {
             }
         }
         return transactions;
+    }
+
+    public List<CategorySummary> findTransactionSummaries(String accountId, String categoryId, LocalDate dateFrom, LocalDate dateTo) throws SQLException{
+        return transactionRepository.findTransactionSummaries(accountId, categoryId, dateFrom, dateTo);
     }
 
 

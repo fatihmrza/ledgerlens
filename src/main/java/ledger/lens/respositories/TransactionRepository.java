@@ -1,11 +1,14 @@
 package ledger.lens.respositories;
 
 import ledger.lens.database.DatabaseConnection;
+import ledger.lens.objectsClasses.CategorySummaries;
 import ledger.lens.objectsClasses.Transactions;
+import ledger.lens.objectsInterfaces.CategorySummary;
 import ledger.lens.objectsInterfaces.Transaction;
 import org.flywaydb.core.internal.database.base.Database;
 
 import javax.xml.crypto.Data;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -190,5 +193,68 @@ public class TransactionRepository {
             }
         }
         return transactions;
+    }
+
+    public List<CategorySummary> findTransactionSummaries(String accountId, String categoryId, LocalDate dateFrom, LocalDate dateTo) throws SQLException{
+        StringBuilder sql = new StringBuilder("""
+                SELECT c.id AS category_id,
+                    c.name AS category_name,
+                    a.id AS account_id,
+                    a.name AS account_name,
+                    a.currency,
+                    COUNT(*) AS expense_count,
+                    SUM(-t.amount) AS total_expense,
+                    ROUND(AVG(-t.amount), 2) AS average_expense
+                FROM  transactions t
+                JOIN categories c on c.id = t.categoryId
+                JOIN accounts a ON a.id = t. accountId
+                WHERE t.amount < 0
+                """);
+
+        List<Object> params = new ArrayList<>();
+
+        if (accountId != null){
+            sql.append(" AND t.accountId = ?");
+            params.add(accountId);
+        }
+
+        if (categoryId != null){
+            sql.append(" AND c.id = ?");
+            params.add(categoryId);
+        }
+
+        if (dateFrom != null){
+            sql.append(" AND date >= ?");
+            params.add(dateFrom);
+        }
+
+        if (dateTo != null){
+           sql.append(" AND date < ?");
+           params.add(dateTo);
+        }
+        sql.append(" GROUP BY c.id, c.name, a.id, a.name, a.currency");
+
+        List<CategorySummary> summaries = new ArrayList<>();
+        try(Connection connection = DatabaseConnection.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql.toString())){
+            for (int i = 0; i < params.size(); i++){
+                statement.setObject(i+1, params.get(i));
+            }
+            ResultSet result = statement.executeQuery();
+            while(result.next()){
+                String rCategoryId = result.getString("category_id");
+                String rCategoryName = result.getString("category_name");
+                String rAccountId = result.getString("account_id");
+                String rAccountName = result.getString("account_name");
+                String rCurrency = result.getString("currency");
+                long rCount = result.getLong("expense_count");
+                BigDecimal rTotal = result.getBigDecimal("total_expense");
+                BigDecimal rAverage = result.getBigDecimal("average_expense");
+
+                summaries.add(new CategorySummaries(rCategoryId, rCategoryName, rAccountName, rCurrency, rAccountId,
+                        rTotal, rCount, rAverage));
+            }
+        }
+        return summaries;
     }
 }

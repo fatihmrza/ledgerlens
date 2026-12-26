@@ -6,10 +6,12 @@ import io.javalin.http.Context;
 import ledger.lens.management.Management;
 import ledger.lens.objectsInterfaces.Account;
 import ledger.lens.objectsInterfaces.Category;
+import ledger.lens.objectsInterfaces.CategorySummary;
 import ledger.lens.objectsInterfaces.Transaction;
 import org.json.JSONArray;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -25,6 +27,7 @@ public class RESTHandler {
         Javalin.create(config -> {
             config.routes.get("/accounts", ctx -> getAccounts(ctx));
             config.routes.get("/categories", ctx -> getCategories(ctx));
+            config.routes.get("/categories/summaries", ctx -> getCategorySummaries(ctx));
             config.routes.get("/transactions", ctx -> getTransactions(ctx));
             config.routes.get("/accounts/{id}", ctx -> getAccountsById(ctx));
             config.routes.get("/categories/{id}", ctx -> getCategoriesById(ctx));
@@ -188,5 +191,39 @@ public class RESTHandler {
         }
 
 
+    }
+
+    private void getCategorySummaries(Context ctx){
+        try{
+            String startDate = ctx.queryParam("start");
+            String endDate = ctx.queryParam("end");
+
+            LocalDate dateFrom = startDate == null ? null : LocalDate.parse(startDate);
+            LocalDate dateTo = endDate == null ? null : LocalDate.parse(endDate);
+
+            String accountId = ctx.queryParam("accountId");
+            String categoryId = ctx.queryParam("categoryId");
+
+            List<CategorySummary> summaries = management.findTransactionSummaries(accountId, categoryId, dateFrom, dateTo);
+
+            if (summaries.isEmpty()){
+                ctx.status(404).result("404 not found");
+                return;
+            }
+
+            JSONArray jsonArray = new JSONArray();
+            for(CategorySummary summary : summaries){
+                jsonArray.put(summary.toJSON());
+            }
+            ctx.contentType("application/json; charset=UTF-8");
+            ctx.result(jsonArray.toString(2));
+        }
+        catch (DateTimeParseException e){
+            ctx.status(400).result("date format must be yyyy-MM-dd");
+
+        }
+        catch (SQLException e){
+            ctx.status(400).result("An error occurred");
+        }
     }
 }

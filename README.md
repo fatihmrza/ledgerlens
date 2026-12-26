@@ -1,5 +1,6 @@
-# LedgerLens
+P.S: I built LedgerLens to practice Java and SQL without help of any LLMs. It imports transactions from CSV files into PostgreSQL and lets me see how much I spent by category.
 
+# LedgerLens
 LedgerLens is a personal finance backend that imports accounts, categories, and transactions from CSV files into PostgreSQL. Its REST API lets you browse transactions and see how much you spent in each category and account over a selected period.
 
 ## Features

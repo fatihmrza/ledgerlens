@@ -42,6 +42,11 @@ public class TransactionRepository {
         }
     }
 
+    /**
+     * insert all transactions instances into database and transactions are skipped, which already exist.
+     * @param transactions transaction instances
+     * @throws SQLException if the database query fails
+     */
     public void insertAll(List<Transaction> transactions) throws SQLException{
         int count = 0;
         String sql = """
@@ -195,6 +200,17 @@ public class TransactionRepository {
         return transactions;
     }
 
+    /**
+     * Returns spending summaries grouped by category and account.
+     * Only negative transactions count as expenses.
+     *
+     * @param accountId account to include, or null for all accounts
+     * @param categoryId category to include, or null for all categories
+     * @param dateFrom first day to include, or null for no lower limit
+     * @param dateTo first day to exclude, or null for no upper limit
+     * @return the matching summaries, or an empty list if there are none
+     * @throws SQLException if the database query fails
+     */
     public List<CategorySummary> findTransactionSummaries(String accountId, String categoryId, LocalDate dateFrom, LocalDate dateTo) throws SQLException{
         StringBuilder sql = new StringBuilder("""
                 SELECT c.id AS category_id,
